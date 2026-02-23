@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Study Timer</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-ring bg-ring--1"></div>
+  <div class="bg-ring bg-ring--2"></div>
+  <div class="bg-ring bg-ring--3"></div>
+
+  <main class="app">
+
+    <header class="app__header">
+      <h1 class="app__title">Focus<em>Flow</em></h1>
+      <p class="app__subtitle">Pomodoro Study Timer</p>
+    </header>
+
+    <div class="mode-badge" id="modeBadge">
+      <span class="mode-badge__dot"></span>
+      <span class="mode-badge__label" id="modeLabel">Study Session</span>
+    </div>
+
+    <div class="timer-ring" id="timerRing">
+      <svg class="timer-ring__svg" viewBox="0 0 220 220">
+        <circle class="timer-ring__track" cx="110" cy="110" r="96"/>
+        <circle class="timer-ring__progress" id="progressArc"
+          cx="110" cy="110" r="96"
+          stroke-dasharray="603"
+          stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-ring__face">
+        <div class="timer-display" id="timerDisplay">25:00</div>
+      </div>
+    </div>
+
+    <div class="custom-time">
+      <input type="number" id="customMinutes" placeholder="Minutes" min="0" max="999" class="custom-time__input" />
+      <span class="custom-time__separator">:</span>
+      <input type="number" id="customSeconds" placeholder="Sec" min="0" max="59" class="custom-time__input" />
+      <button class="btn btn--custom" id="setTimeBtn">Set</button>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn--start" id="startBtn">Start</button>
+
+      <button class="btn btn--pause" id="pauseBtn">Pause</button>
+
+      <button class="btn btn--reset" id="resetBtn">Reset</button>
+    </div>
+
+    <div class="sessions">
+      <p class="sessions__label">Sessions completed today</p>
+      <div class="sessions__count" id="sessionCount">0</div>
+      <button class="sessions__reset" id="resetSessionsBtn">reset count</button>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
